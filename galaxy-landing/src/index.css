@@ -1,0 +1,472 @@
+@import "tailwindcss";
+
+/* ── Custom Galaxy Design Tokens ── */
+:root {
+  --space-black: #020408;
+  --galaxy-purple: #6b21a8;
+  --cosmic-blue: #1e3a8a;
+  --neon-cyan: #06b6d4;
+  --starlight: #f0f9ff;
+  --aurora-1: #7c3aed;
+  --aurora-2: #0ea5e9;
+  --aurora-3: #06b6d4;
+  --glow-purple: rgba(139, 92, 246, 0.6);
+  --glow-cyan: rgba(6, 182, 212, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--space-black);
+  color: var(--starlight);
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #020408;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #06b6d4);
+  border-radius: 2px;
+}
+
+/* ── Typography ── */
+.font-orbitron {
+  font-family: 'Orbitron', monospace;
+}
+
+/* ── Glow Utilities ── */
+.glow-purple {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.8), 0 0 40px rgba(139, 92, 246, 0.4);
+}
+.glow-cyan {
+  text-shadow: 0 0 20px rgba(6, 182, 212, 0.8), 0 0 40px rgba(6, 182, 212, 0.4);
+}
+.glow-white {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Aurora Gradient Text ── */
+.aurora-text {
+  background: linear-gradient(135deg, #a78bfa, #38bdf8, #06b6d4, #7c3aed);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: aurora-shift 6s ease infinite;
+}
+
+@keyframes aurora-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── Nebula Gradient ── */
+.nebula-bg {
+  background: radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(30, 58, 138, 0.2) 0%, transparent 60%),
+              #020408;
+}
+
+/* ── Animated Border ── */
+@keyframes border-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-border {
+  position: relative;
+}
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c3aed, #06b6d4, #a78bfa, #38bdf8, #7c3aed);
+  background-size: 300% 100%;
+  animation: border-spin 4s linear infinite;
+  z-index: -1;
+}
+
+/* ── Floating Animation ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(1deg); }
+  66% { transform: translateY(-8px) rotate(-1deg); }
+}
+.float-anim {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ── Pulse Glow ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8), 0 0 80px rgba(139, 92, 246, 0.4), 0 0 120px rgba(6, 182, 212, 0.2); }
+}
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ── Star Twinkle ── */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.6); }
+}
+
+/* ── Orbit Animation ── */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-radius, 80px)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-radius, 80px)) rotate(-360deg); }
+}
+
+/* ── Meteor ── */
+@keyframes meteor {
+  0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateX(-700px) translateY(700px) rotate(45deg); opacity: 0; }
+}
+
+/* ── Scan Line ── */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Hologram Flicker ── */
+@keyframes hologram {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  96% { opacity: 0.6; }
+  97% { opacity: 1; }
+}
+.hologram {
+  animation: hologram 5s infinite;
+}
+
+/* ── Loading Screen ── */
+@keyframes warp {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scale(20) rotate(180deg); opacity: 0; }
+}
+
+/* ── Black Hole Spin ── */
+@keyframes blackhole-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blackhole-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* ── Wormhole ── */
+@keyframes wormhole-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* ── Nebula drift ── */
+@keyframes nebula-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -15px) scale(1.03); }
+  66% { transform: translate(-15px, 10px) scale(0.97); }
+}
+
+/* ── Aurora wave ── */
+@keyframes aurora-wave {
+  0%, 100% { transform: scaleX(1) translateY(0); opacity: 0.4; }
+  50% { transform: scaleX(1.1) translateY(-10px); opacity: 0.7; }
+}
+
+/* ── Particle drift ── */
+@keyframes particle-drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120px) translateX(30px); opacity: 0; }
+}
+
+/* ── Cosmic spin ── */
+@keyframes cosmic-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Glitch effect ── */
+@keyframes glitch {
+  0%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 1px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(3px, -1px); }
+  60% { clip-path: inset(70% 0 10% 0); transform: translate(-2px, 2px); }
+  80% { clip-path: inset(10% 0 80% 0); transform: translate(2px, -2px); }
+}
+
+/* ── Shimmer ── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #a78bfa 0%, #f0f9ff 30%, #38bdf8 50%, #f0f9ff 70%, #a78bfa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Neon border pulse ── */
+@keyframes neon-border {
+  0%, 100% { border-color: rgba(6, 182, 212, 0.3); box-shadow: 0 0 10px rgba(6, 182, 212, 0.2); }
+  50% { border-color: rgba(6, 182, 212, 0.7); box-shadow: 0 0 25px rgba(6, 182, 212, 0.5), 0 0 50px rgba(6, 182, 212, 0.2); }
+}
+
+/* ── Responsive helpers ── */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+/* ── Journey section mobile fix ── */
+@media (max-width: 768px) {
+  .journey-step {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .journey-step-content {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .journey-timeline-line {
+    left: 28px !important;
+  }
+}
+
+/* ── Section divider ── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.3), transparent);
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+/* ── HUD corner ── */
+.hud-corner-tl,
+.hud-corner-tr,
+.hud-corner-bl,
+.hud-corner-br {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.hud-corner-tl { top: 12px; left: 12px; border-top: 1px solid rgba(6,182,212,0.5); border-left: 1px solid rgba(6,182,212,0.5); }
+.hud-corner-tr { top: 12px; right: 12px; border-top: 1px solid rgba(6,182,212,0.5); border-right: 1px solid rgba(6,182,212,0.5); }
+.hud-corner-bl { bottom: 12px; left: 12px; border-bottom: 1px solid rgba(6,182,212,0.5); border-left: 1px solid rgba(6,182,212,0.5); }
+.hud-corner-br { bottom: 12px; right: 12px; border-bottom: 1px solid rgba(6,182,212,0.5); border-right: 1px solid rgba(6,182,212,0.5); }
+
+/* ── Typing cursor ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: #06b6d4;
+  margin-left: 2px;
+}
+
+/* ── Scan line overlay ── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Gradient section separators ── */
+.fade-top {
+  background: linear-gradient(180deg, #020408 0%, transparent 100%);
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 3;
+}
+.fade-bottom {
+  background: linear-gradient(0deg, #020408 0%, transparent 100%);
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Cosmic cursor override ── */
+@media (pointer: coarse) {
+  body { cursor: auto !important; }
+}
+
+/* ── Selection color ── */
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #f0f9ff;
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.6);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Smooth image rendering ── */
+img, canvas {
+  image-rendering: auto;
+}
+
+/* ── Glow text animation ── */
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(6,182,212,0.6), 0 0 40px rgba(6,182,212,0.3); }
+  50% { text-shadow: 0 0 40px rgba(6,182,212,0.9), 0 0 80px rgba(6,182,212,0.5), 0 0 120px rgba(124,58,237,0.3); }
+}
+
+/* ── Constellation draw animation ── */
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Warp tunnel ── */
+@keyframes warp-in {
+  from { transform: scale(0.5) rotate(0deg); opacity: 0; }
+  to { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+/* ── Neon text ── */
+.neon-cyan {
+  color: #06b6d4;
+  text-shadow: 0 0 10px #06b6d4, 0 0 20px rgba(6,182,212,0.5);
+}
+
+.neon-purple {
+  color: #a78bfa;
+  text-shadow: 0 0 10px #a78bfa, 0 0 20px rgba(167,139,250,0.5);
+}
+/* ── Glassmorphism card ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+}
+
+/* ── Gradient border ── */
+.gradient-border {
+  position: relative;
+  border-radius: 20px;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(124,58,237,0.5), rgba(6,182,212,0.5));
+  z-index: -1;
+}
+
+/* ── Scroll snap (optional) ── */
+.snap-container {
+  scroll-snap-type: y mandatory;
+}
+.snap-section {
+  scroll-snap-align: start;
+}
+
+/* -- Scanline overlay on body -- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.015) 3px,
+    rgba(0, 0, 0, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* -- Vignette overlay -- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* -- Smooth section transitions -- */
+section {
+  position: relative;
+  z-index: 2;
+}
+
+/* -- Improved mobile responsiveness -- */
+@media (max-width: 640px) {
+  section {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* -- Reduced motion -- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
